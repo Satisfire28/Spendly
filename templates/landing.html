@@ -28,7 +28,7 @@
 
         <div class="hero-v2-actions">
             <a href="{{ url_for('register') }}" class="btn-hero-dark">Create free account</a>
-            <a href="#features" class="btn-hero-dark">See how it works</a>
+            <a href="#" id="howItWorksBtn" class="btn-hero-dark">See how it works</a>
         </div>
 
         <div class="mock-browser">
@@ -109,4 +109,59 @@
     </div>
 </section>
 
+<!-- Video modal -->
+<div class="modal-overlay" id="videoModal">
+    <div class="modal-box">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div class="modal-video-wrap">
+            <iframe
+                id="modalIframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+                frameborder="0"
+            ></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const modal    = document.getElementById('videoModal');
+    const iframe   = document.getElementById('modalIframe');
+    const closeBtn = document.getElementById('modalClose');
+    const trigger  = document.getElementById('howItWorksBtn');
+
+    function openModal() {
+        iframe.src = iframe.dataset.src;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        iframe.src = '';
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+    });
+})();
+</script>
 {% endblock %}
